@@ -5,7 +5,7 @@
 CNN-based crop disease detection • Hindi/English AI advisory chat • Real-time IoT soil monitoring dashboard
 
 > **Snapdragon Multiverse Hackathon | Noida 2025**
-> Team InnoForge • NIET, Greater Noida
+
 
 ---
 
