@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — KrishiMind Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1DB954">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body class="page-body">
+
+<nav id="nb">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">🌱</div>
+    <span class="logo-text">Krishi<em>Mind</em> Pro</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="scan.html">Scan</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="about.html">Farmers &amp; Team</a></li>
+    <li id="authSlot" style="display:flex;gap:10px;align-items:center"></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="auth-wrap">
+  <div class="auth-side">
+    <div class="auth-side-content">
+      <div class="hero-badge">🌿 Welcome Back</div>
+      <h2>खेत का AI दोस्त is waiting for you.</h2>
+      <p>Log back in to see your latest sensor readings, scan history, and Hindi advisory alerts, all in one dashboard.</p>
+    </div>
+    <div class="auth-side-stats">
+      <div class="hs"><div class="hs-val">180<em>ms</em></div><div class="hs-lbl">API Response</div></div>
+      <div class="hs"><div class="hs-val">24<em>/7</em></div><div class="hs-lbl">Sensor Sync</div></div>
+      <div class="hs"><div class="hs-val">500<em>+</em></div><div class="hs-lbl">Crop Varieties</div></div>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="mode-pill">
+        <a href="login.html" class="sel">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+      <h1>Welcome back</h1>
+      <p>Login to your KrishiMind Pro account.</p>
+
+      <div class="auth-msg" id="authMsg"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+          <div class="field-error">Please enter a valid email address.</div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="password" placeholder="Your password" autocomplete="current-password">
+            <button type="button" class="pw-toggle" data-target="password">Show</button>
+          </div>
+          <div class="field-error">Please enter your password.</div>
+        </div>
+
+        <div class="chk-row" style="justify-content:space-between">
+          <span style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="remember"><label for="remember" style="margin:0;text-transform:none;font-weight:400;letter-spacing:0">Remember me</label></span>
+          <a href="#" style="color:var(--primary);text-decoration:none;font-size:13px">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn-p btn-block" id="loginSubmit">Login</button>
+      </form>
+
+      <div class="auth-divider">or try instantly</div>
+      <button type="button" class="btn-o btn-block" onclick="loadSampleLogin()">🌾 Continue as Demo Farmer</button>
+
+      <div class="auth-alt">New to KrishiMind Pro? <a href="register.html">Create an account</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/advisory.js"></script>
+<script src="js/auth.js"></script>
+<script>
+function loadSampleLogin(){
+  kmSetSession({ token: 'demo-token', user: { fullName: 'Ram Singh', state: 'Uttar Pradesh', district: 'Meerut' }, demo: true });
+  location.href = 'dashboard.html';
+}
+</script>
+</body>
+</html>

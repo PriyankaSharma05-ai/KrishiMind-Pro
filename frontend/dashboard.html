@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — KrishiMind Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1DB954">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body class="page-body">
+
+<nav id="nb">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">🌱</div>
+    <span class="logo-text">Krishi<em>Mind</em> Pro</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="scan.html">Scan</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="about.html">Farmers &amp; Team</a></li>
+    <li id="authSlot" style="display:flex;gap:10px;align-items:center"></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero" style="padding-bottom:0">
+  <div class="eyebrow">Platform Preview</div>
+  <h1>Real-Time Farmer Dashboard</h1>
+  <p>Spring Boot WebSocket — live updates every 5 seconds from your Arduino sensors and CNN scan history.</p>
+</div>
+
+<section style="padding-top:24px">
+  <div id="loggedOutNotice" class="tip" style="display:none;max-width:640px;margin:0 auto 32px;text-align:center">
+    <h4>👀 You're viewing a sample dashboard</h4>
+    <p style="margin-top:6px"><a href="register.html" style="color:var(--primary);font-weight:600;text-decoration:none">Create a free account</a> to see live data from your own fields instead of this demo farmer.</p>
+  </div>
+
+  <div class="dbp reveal">
+    <div class="dbh">
+      <div class="dd r"></div><div class="dd y"></div><div class="dd g"></div>
+      <span style="font-size:12px;color:var(--muted);margin-left:12px">krishimind-pro — Farmer Dashboard — ⚡ Live</span>
+    </div>
+    <div class="dbb">
+      <div class="dbs">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;padding:8px 14px;margin-bottom:8px">Navigation</div>
+        <div class="dbn act">📊 Dashboard</div>
+        <a href="scan.html" class="dbn" style="text-decoration:none">🌿 Crop Health</a>
+        <div class="dbn">📡 Sensors</div>
+        <a href="#" class="dbn" style="text-decoration:none" onclick="kmOpenAdvisoryChat();return false;">🤖 AI Advisory</a>
+        <div class="dbn">📋 Reports</div>
+        <div class="dbn">🗺 Field Map</div>
+        <div style="border-top:1px solid var(--border);margin-top:20px;padding-top:12px">
+          <div class="dbn">⚙️ Settings</div>
+          <div class="dbn">👤 Profile</div>
+        </div>
+      </div>
+      <div class="dbm">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+          <div>
+            <div style="font-weight:600;font-size:16px" id="dbGreeting">नमस्ते, Ram Singh 👋</div>
+            <div style="font-size:12px;color:var(--muted)" id="dbField">Field: Wheat Field B • Meerut, UP</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <div style="background:rgba(29,185,84,.1);border:1px solid rgba(29,185,84,.3);border-radius:8px;padding:8px 14px;font-size:12px;color:var(--primary)">⚡ Live</div>
+            <div style="background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;color:var(--muted)">Last sync: <span id="sync-t">12s</span> ago</div>
+          </div>
+        </div>
+        <div class="dbg">
+          <div class="dbmet"><div class="dbml">Soil Moisture</div><div class="dbmv g" id="db-m">68%</div></div>
+          <div class="dbmet"><div class="dbml">Temperature</div><div class="dbmv a" id="db-t">32.4°C</div></div>
+          <div class="dbmet"><div class="dbml">Crop Health Score</div><div class="dbmv g">8.4/10</div></div>
+        </div>
+        <div class="dbcw">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Soil Moisture — Last 7 Days</div>
+          <canvas id="sc" height="175"></canvas>
+        </div>
+        <div class="db-alerts">
+          <div class="db-alert"><strong>⚠ Yellow Rust risk rising</strong> — humidity above 80% for 6 hours. Consider a preventive spray before the next scan.</div>
+          <div class="db-alert"><strong>💧 Irrigation suggested</strong> — moisture dropped below 60% overnight in Wheat Field B.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-s section-tight">
+  <div class="eyebrow">Next Step</div>
+  <h2 class="stitle">Run a fresh <span style="color:var(--primary)">crop scan</span></h2>
+  <p>Keep this dashboard current by scanning your fields regularly.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <a href="scan.html" class="btn-p">🌿 Open Scanner</a>
+    <a href="register.html" class="btn-o">🚜 Create Free Account</a>
+  </div>
+</section>
+
+<footer>
+  <div class="fg">
+    <div class="fbrand">
+      <a href="index.html" class="logo"><div class="logo-mark">🌱</div><span class="logo-text">Krishi<em>Mind</em> Pro</span></a>
+      <p>AI-powered crop monitoring & farmer advisory system on Qualcomm Snapdragon multi-device architecture.</p>
+    </div>
+    <div class="fcol"><h4>Product</h4><a href="features.html">Features</a><a href="features.html#architecture">Architecture</a><a href="scan.html">Scanner</a><a href="dashboard.html">Dashboard</a></div>
+    <div class="fcol"><h4>Account</h4><a href="register.html">Register</a><a href="login.html">Login</a><a href="about.html">Farmer Stories</a></div>
+    <div class="fcol"><h4>Team InnoForge</h4><a href="https://github.com">GitHub</a><a href="https://linkedin.com">LinkedIn</a><a href="about.html">NIET, Greater Noida</a></div>
+  </div>
+  <div class="fb">
+    <span>© 2025 KrishiMind Pro — Team InnoForge, NIET Greater Noida</span>
+    <span>Built for Snapdragon Multiverse Hackathon 🏆</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/advisory.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

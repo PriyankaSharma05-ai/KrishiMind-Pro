@@ -1,0 +1,23 @@
+# Environment secrets
+.env
+*.env
+!.env.example
+
+# Java / Maven build output
+backend/target/
+*.class
+
+# Python
+ml-service/__pycache__/
+ml-service/*.pyc
+ml-service/venv/
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+ml-service/models/*.keras

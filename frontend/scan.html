@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Crop Scanner — KrishiMind Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1DB954">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body class="page-body">
+
+<nav id="nb">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">🌱</div>
+    <span class="logo-text">Krishi<em>Mind</em> Pro</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="scan.html">Scan</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="about.html">Farmers &amp; Team</a></li>
+    <li id="authSlot" style="display:flex;gap:10px;align-items:center"></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- SCANNER — right at the top of the page, main job of this screen -->
+<section class="scan-top">
+  <div class="eyebrow">🌿 AI Crop Scanner</div>
+  <h1 class="stitle">Scan a leaf. Get a diagnosis in seconds.</h1>
+  <p class="ssub">Upload a real photo of a crop leaf, or load one of our sample crops, to see the CNN disease model, live soil sensors and Hindi advisory engine work together.</p>
+
+  <div class="demo-c">
+    <div>
+      <div class="demo-up" id="du">
+        <div id="uph">
+          <div class="upico">📸</div>
+          <div class="upt">
+            <h3>Crop Photo Upload करें</h3>
+            <p>Drag &amp; drop a leaf photo here, click to browse, or load a sample below</p>
+            <br>
+            <label class="btn-p" style="display:inline-flex;margin-top:8px;cursor:pointer">
+              📁 Choose Photo
+              <input type="file" id="fileInput" accept="image/*" style="display:none">
+            </label>
+          </div>
+        </div>
+        <img id="dimg" src="" alt="" style="display:none">
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center">
+        <span style="font-size:12px;color:var(--muted)">No photo handy? Try a sample:</span>
+        <button class="sbtn" onclick="loadSample('wheat')">🌾 Wheat</button>
+        <button class="sbtn" onclick="loadSample('rice')">🍚 Rice</button>
+        <button class="sbtn" onclick="loadSample('tomato')">🍅 Tomato</button>
+        <button class="sbtn" onclick="loadSample('cotton')">🌸 Cotton</button>
+      </div>
+      <p class="upload-note">📌 Your photo stays in this browser tab for the demo — nothing is uploaded until the Spring Boot API (<code>/api/crop/analyze</code>) is connected.</p>
+    </div>
+    <div class="demo-results" id="dr">
+      <div style="color:var(--muted);font-size:14px;text-align:center;padding:40px">← Upload a photo or pick a sample crop to run the scan</div>
+    </div>
+  </div>
+
+  <div class="scan-tips">
+    <div class="tip reveal">
+      <h4>☀️ Good light, no flash</h4>
+      <p>Shoot in daylight and avoid flash glare — the CNN model reads leaf colour and texture closely.</p>
+    </div>
+    <div class="tip reveal d1">
+      <h4>🍃 Fill the frame</h4>
+      <p>Get close enough that the leaf fills most of the photo, with minimal background soil or sky.</p>
+    </div>
+    <div class="tip reveal d2">
+      <h4>🔁 Scan both sides</h4>
+      <p>Many diseases like rust show first on the underside of the leaf — scan again if the top looks fine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY THIS MATTERS -->
+<section class="hiw-s section-tight">
+  <div class="eyebrow">Under the Hood</div>
+  <h2 class="stitle">What happens when you scan</h2>
+  <div class="hiw-g">
+    <div class="hstep reveal">
+      <div class="snum2">1</div>
+      <h3>Image In</h3>
+      <p>Your photo is resized and normalised, matching the input the TensorFlow CNN was trained on</p>
+    </div>
+    <div class="hstep reveal d1">
+      <div class="snum2">2</div>
+      <h3>CNN Inference</h3>
+      <p>The model scores 26 disease classes plus "healthy" and returns the top match with a confidence %</p>
+    </div>
+    <div class="hstep reveal d2">
+      <div class="snum2">3</div>
+      <h3>Sensor Context</h3>
+      <p>Live soil moisture, pH and NPK from your field are pulled in alongside the visual diagnosis</p>
+    </div>
+    <div class="hstep reveal d3">
+      <div class="snum2">4</div>
+      <h3>Hindi Advisory</h3>
+      <p>The RAG engine turns the diagnosis into a plain-Hindi treatment plan you can act on today</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-s">
+  <div class="eyebrow">Keep a History</div>
+  <h2 class="stitle">Save every scan to <span style="color:var(--primary)">your field</span></h2>
+  <p>Create a free account to keep a running health record for each field, and get alerts the moment sensor readings drift.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <a href="register.html" class="btn-p">🚜 Create Free Account</a>
+    <a href="dashboard.html" class="btn-o">📊 View Sample Dashboard</a>
+  </div>
+</section>
+
+<footer>
+  <div class="fg">
+    <div class="fbrand">
+      <a href="index.html" class="logo"><div class="logo-mark">🌱</div><span class="logo-text">Krishi<em>Mind</em> Pro</span></a>
+      <p>AI-powered crop monitoring & farmer advisory system on Qualcomm Snapdragon multi-device architecture.</p>
+    </div>
+    <div class="fcol"><h4>Product</h4><a href="features.html">Features</a><a href="features.html#architecture">Architecture</a><a href="scan.html">Scanner</a><a href="dashboard.html">Dashboard</a></div>
+    <div class="fcol"><h4>Account</h4><a href="register.html">Register</a><a href="login.html">Login</a><a href="about.html">Farmer Stories</a></div>
+    <div class="fcol"><h4>Team InnoForge</h4><a href="https://github.com">GitHub</a><a href="https://linkedin.com">LinkedIn</a><a href="about.html">NIET, Greater Noida</a></div>
+  </div>
+  <div class="fb">
+    <span>© 2025 KrishiMind Pro — Team InnoForge, NIET Greater Noida</span>
+    <span>Built for Snapdragon Multiverse Hackathon 🏆</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/advisory.js"></script>
+<script src="js/scan.js"></script>
+</body>
+</html>

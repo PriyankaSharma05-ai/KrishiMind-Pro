@@ -1,0 +1,6 @@
+{
+  "Healthy": 0,
+  "Yellow_Rust": 1,
+  "Leaf_Blight": 2,
+  "Other": 3
+}

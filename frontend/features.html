@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features — KrishiMind Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1DB954">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body class="page-body">
+
+<nav id="nb">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">🌱</div>
+    <span class="logo-text">Krishi<em>Mind</em> Pro</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="scan.html">Scan</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="about.html">Farmers &amp; Team</a></li>
+    <li id="authSlot" style="display:flex;gap:10px;align-items:center"></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-hero">
+  <div class="eyebrow">What KrishiMind Pro Does</div>
+  <h1>Production-Grade AI<br>Built for Bharat 🇮🇳</h1>
+  <p>From Arduino sensors to Qualcomm Cloud — every layer engineered for real-world Indian agriculture. Six systems working together so a farmer only has to look at one screen.</p>
+</div>
+
+<section style="padding-top:0">
+  <div class="feat-g">
+    <div class="fcard wide reveal">
+      <div class="ficon">🧠</div>
+      <h3>Spring Boot Backend Orchestration</h3>
+      <p>Enterprise Java backend with Spring Boot 3, JWT authentication, role-based access control (Admin / Farmer / Agronomist), Spring Data JPA, WebSocket real-time streaming and REST API gateway — the central intelligence hub coordinating all devices.</p>
+      <span class="ftag">Core Architecture</span>
+    </div>
+    <a href="scan.html" class="fcard reveal d1 link">
+      <div class="ficon">🌿</div>
+      <h3>CNN Crop Disease Detection</h3>
+      <p>TensorFlow + Keras CNN trained on 50,000+ labeled crop images. Detects 26 diseases from mobile camera with 94.2% accuracy in under 200ms.</p>
+      <span class="ftag">Try the Scanner →</span>
+    </a>
+    <a href="dashboard.html" class="fcard reveal d1 link">
+      <div class="ficon">📡</div>
+      <h3>IoT Sensor Network</h3>
+      <p>Arduino UNO Q collects soil moisture, temperature, pH and NPK values — streamed to Spring Boot REST API every 30 seconds via HTTP.</p>
+      <span class="ftag">View Dashboard →</span>
+    </a>
+    <div class="fcard reveal d2">
+      <div class="ficon">🗣</div>
+      <h3>Hindi RAG Advisory</h3>
+      <p>Retrieval-Augmented Generation pipeline answers farmer queries in Hindi — pulls from local crop knowledge base + Qualcomm Cloud LLM inference.</p>
+      <span class="ftag">NLP</span>
+    </div>
+    <a href="register.html" class="fcard reveal d2 link">
+      <div class="ficon">🔒</div>
+      <h3>JWT Security Layer</h3>
+      <p>Full auth with Spring Security, stateless JWT tokens, role-based access, refresh token rotation and secure password hashing.</p>
+      <span class="ftag">Create Account →</span>
+    </a>
+    <div class="fcard reveal d3">
+      <div class="ficon">☁️</div>
+      <h3>Edge-to-Cloud Sync</h3>
+      <p>Qualcomm AI Cloud 100 handles LLM inference and historical data sync with graceful offline fallback to on-device models.</p>
+      <span class="ftag">Cloud AI</span>
+    </div>
+  </div>
+</section>
+
+<section id="architecture" class="hiw-s">
+  <div class="eyebrow">System Flow</div>
+  <h2 class="stitle">4 Steps to Smarter Farming</h2>
+  <p class="ssub">Every scan and every sensor reading passes through the same pipeline, from the field to the farmer's phone.</p>
+  <div class="hiw-g">
+    <div class="hstep reveal">
+      <div class="snum2">1</div>
+      <h3>Arduino Senses</h3>
+      <p>IoT sensors collect soil moisture, temperature, pH &amp; NPK values from the field every 30 seconds</p>
+    </div>
+    <div class="hstep reveal d1">
+      <div class="snum2">2</div>
+      <h3>Spring Boot Processes</h3>
+      <p>Java backend receives, validates, stores sensor data via JPA and triggers ML analysis via Flask</p>
+    </div>
+    <div class="hstep reveal d2">
+      <div class="snum2">3</div>
+      <h3>AI Analyzes</h3>
+      <p>CNN detects crop disease, LSTM forecasts soil trends, RAG pipeline generates Hindi advisory</p>
+    </div>
+    <div class="hstep reveal d3">
+      <div class="snum2">4</div>
+      <h3>Farmer Gets Alert</h3>
+      <p>Mobile dashboard shows diagnosis, treatment plan and voice advisory in Hindi in real-time</p>
+    </div>
+  </div>
+</section>
+
+<section style="text-align:center">
+  <div class="eyebrow">Tech Stack</div>
+  <h2 class="stitle">Production-Grade Tools</h2>
+  <div class="chips">
+    <span class="chip">Spring Boot 3</span><span class="chip">Java 17</span>
+    <span class="chip">JWT</span><span class="chip">Spring Security</span>
+    <span class="chip">Spring Data JPA</span><span class="chip">MySQL</span>
+    <span class="chip">WebSocket</span><span class="chip">TensorFlow</span>
+    <span class="chip">Keras</span><span class="chip">OpenCV</span>
+    <span class="chip">Flask</span><span class="chip">Python 3.11</span>
+    <span class="chip">RAG Pipeline</span><span class="chip">LLM</span>
+    <span class="chip">Arduino C++</span><span class="chip">REST APIs</span>
+    <span class="chip">Qualcomm AI Cloud</span><span class="chip">Snapdragon X</span>
+  </div>
+</section>
+
+<section class="cta-s">
+  <div class="eyebrow">Open Source</div>
+  <h2 class="stitle">Ready to Build <span style="color:var(--primary)">Smarter?</span></h2>
+  <p>KrishiMind Pro is open-source and hackathon-ready. Clone, configure, and deploy in minutes.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <a href="https://github.com" class="btn-p">⭐ Star on GitHub</a>
+    <a href="scan.html" class="btn-o">🌿 Try Scanner</a>
+  </div>
+</section>
+
+<footer>
+  <div class="fg">
+    <div class="fbrand">
+      <a href="index.html" class="logo"><div class="logo-mark">🌱</div><span class="logo-text">Krishi<em>Mind</em> Pro</span></a>
+      <p>AI-powered crop monitoring & farmer advisory system on Qualcomm Snapdragon multi-device architecture.</p>
+    </div>
+    <div class="fcol"><h4>Product</h4><a href="features.html">Features</a><a href="features.html#architecture">Architecture</a><a href="scan.html">Scanner</a><a href="dashboard.html">Dashboard</a></div>
+    <div class="fcol"><h4>Account</h4><a href="register.html">Register</a><a href="login.html">Login</a><a href="about.html">Farmer Stories</a></div>
+    <div class="fcol"><h4>Team InnoForge</h4><a href="https://github.com">GitHub</a><a href="https://linkedin.com">LinkedIn</a><a href="about.html">NIET, Greater Noida</a></div>
+  </div>
+  <div class="fb">
+    <span>© 2025 KrishiMind Pro — Team InnoForge, NIET Greater Noida</span>
+    <span>Built for Snapdragon Multiverse Hackathon 🏆</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/advisory.js"></script>
+</body>
+</html>

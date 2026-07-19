@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KrishiMind Pro — खेत का AI दोस्त</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1DB954">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="nb">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">🌱</div>
+    <span class="logo-text">Krishi<em>Mind</em> Pro</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="scan.html">Scan</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="about.html">Farmers &amp; Team</a></li>
+    <li id="authSlot" style="display:flex;gap:10px;align-items:center"></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-left">
+    <div class="hero-badge">🛰 Qualcomm Snapdragon × IoT × Cloud — Live</div>
+    <h1 class="hero-title">
+      <span class="l1">खेत का</span>
+      <span class="l2">AI दोस्त</span>
+      <span class="l3">KrishiMind Pro</span>
+    </h1>
+    <p class="hero-sub">Real-time soil monitoring, CNN crop disease detection &amp; Hindi-language advisory — distributed across Arduino IoT, Mobile, Snapdragon AI PC &amp; Qualcomm Cloud.</p>
+    <div class="hero-actions">
+      <a href="scan.html" class="btn-p">🌿 Scan a Crop</a>
+      <a href="register.html" class="btn-o">🚜 Create Free Account</a>
+    </div>
+    <div class="ticker">
+      <span style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)">Live Sensors</span>
+      <div class="ti"><div class="tdot"></div><span class="tl">Moisture</span><span class="tv" id="t-m">68%</span></div>
+      <div class="ti"><div class="tdot"></div><span class="tl">Temp</span><span class="tv" id="t-t">32.4°C</span></div>
+      <div class="ti"><div class="tdot"></div><span class="tl">pH</span><span class="tv" id="t-p">6.8</span></div>
+      <div class="ti"><div class="tdot"></div><span class="tl">N-P-K</span><span class="tv" id="t-n">42-18-31</span></div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-val">94<em>%</em></div><div class="hs-lbl">Detection Accuracy</div></div>
+      <div class="hs"><div class="hs-val">180<em>ms</em></div><div class="hs-lbl">API Response</div></div>
+      <div class="hs"><div class="hs-val">500<em>+</em></div><div class="hs-lbl">Crop Varieties</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="pring"></div><div class="pring"></div><div class="pring"></div>
+      <div class="mif">
+        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=600&q=80" alt="Indian Farmer">
+        <div class="mif-ov"></div>
+      </div>
+      <div class="fc fc-soil">
+        <div class="fcl">🌱 Soil Moisture</div>
+        <div class="fcv g" id="fc-m">68%</div>
+        <div class="fcs">Optimal range</div>
+        <div class="fcbar"><div class="fcbf" style="width:68%"></div></div>
+      </div>
+      <div class="fc fc-temp">
+        <div class="fcl">🌡 Temperature</div>
+        <div class="fcv a" id="fc-t">32.4°C</div>
+        <div class="fcs">Slightly high</div>
+        <div class="fcbar"><div class="fcbf" style="width:75%;background:var(--accent)"></div></div>
+      </div>
+      <div class="fc fc-alert">
+        <div class="fcl">⚡ AI Advisory</div>
+        <div class="fcv" style="font-size:13px;line-height:1.5">गेहूं में सिंचाई — <span style="color:var(--accent)">जल्दी!</span></div>
+        <div class="fcs">RAG Engine</div>
+      </div>
+      <div class="fc fc-stat">
+        <div class="fcl">🩺 Crop Health</div>
+        <div class="fcv g">Healthy</div>
+        <div class="fcs">CNN — 96.2% conf.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marq-s">
+  <div class="marq-t" id="mq">
+    <div class="marq-i">🌾 Spring Boot 3 + JWT <em>✦</em></div>
+    <div class="marq-i">🤖 TensorFlow CNN Disease Detection <em>✦</em></div>
+    <div class="marq-i">📡 Arduino UNO Q IoT Sensors <em>✦</em></div>
+    <div class="marq-i">🗣 Hindi NLP RAG Advisory <em>✦</em></div>
+    <div class="marq-i">☁️ Qualcomm AI Cloud 100 <em>✦</em></div>
+    <div class="marq-i">📱 Multi-Device Architecture <em>✦</em></div>
+    <div class="marq-i">🔒 Spring Security + WebSocket <em>✦</em></div>
+    <div class="marq-i">🌾 Spring Boot 3 + JWT <em>✦</em></div>
+    <div class="marq-i">🤖 TensorFlow CNN Disease Detection <em>✦</em></div>
+    <div class="marq-i">📡 Arduino UNO Q IoT Sensors <em>✦</em></div>
+    <div class="marq-i">🗣 Hindi NLP RAG Advisory <em>✦</em></div>
+    <div class="marq-i">☁️ Qualcomm AI Cloud 100 <em>✦</em></div>
+    <div class="marq-i">📱 Multi-Device Architecture <em>✦</em></div>
+    <div class="marq-i">🔒 Spring Security + WebSocket <em>✦</em></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-s">
+  <div class="stats-g">
+    <div class="sitem reveal"><div class="snum" data-target="120000">0</div><div class="slbl">Farmers Across India</div></div>
+    <div class="sitem reveal d1"><div class="snum" data-target="94" data-sfx="%">0%</div><div class="slbl">Disease Detection Accuracy</div></div>
+    <div class="sitem reveal d2"><div class="snum" data-target="28">0</div><div class="slbl">Crop Varieties Supported</div></div>
+    <div class="sitem reveal d3"><div class="snum" data-target="6">0</div><div class="slbl">States Deployed</div></div>
+  </div>
+</div>
+
+<!-- FEATURE TEASER -->
+<section id="features">
+  <div class="eyebrow">What KrishiMind Pro Does</div>
+  <h2 class="stitle">Production-Grade AI<br>Built for Bharat 🇮🇳</h2>
+  <p class="ssub">From Arduino sensors to Qualcomm Cloud — every layer engineered for real-world Indian agriculture.</p>
+  <div class="feat-g">
+    <a href="scan.html" class="fcard wide reveal link">
+      <div class="ficon">🌿</div>
+      <h3>CNN Crop Disease Detection</h3>
+      <p>TensorFlow + Keras CNN trained on 50,000+ labeled crop images. Detects 26 diseases from a mobile photo with 94.2% accuracy in under 200ms. Try the live scanner →</p>
+      <span class="ftag">Open Scanner</span>
+    </a>
+    <a href="dashboard.html" class="fcard reveal d1 link">
+      <div class="ficon">📡</div>
+      <h3>IoT Sensor Network</h3>
+      <p>Arduino UNO Q streams soil moisture, temperature, pH and NPK to your live dashboard every 30 seconds.</p>
+      <span class="ftag">View Dashboard</span>
+    </a>
+    <a href="features.html" class="fcard reveal d1 link">
+      <div class="ficon">🗣</div>
+      <h3>Hindi RAG Advisory</h3>
+      <p>Retrieval-Augmented Generation answers farmer queries in Hindi, pulling from a local crop knowledge base + cloud LLM.</p>
+      <span class="ftag">All Features</span>
+    </a>
+    <a href="register.html" class="fcard reveal d2 link">
+      <div class="ficon">🔒</div>
+      <h3>Your Farm, Your Account</h3>
+      <p>Register as a Farmer or Agronomist, save your fields, and track disease history and sensor trends over time.</p>
+      <span class="ftag">Create Account</span>
+    </a>
+    <a href="features.html#architecture" class="fcard reveal d2 link">
+      <div class="ficon">☁️</div>
+      <h3>Edge-to-Cloud Sync</h3>
+      <p>Qualcomm AI Cloud 100 handles LLM inference with graceful offline fallback to on-device models.</p>
+      <span class="ftag">See Architecture</span>
+    </a>
+  </div>
+</section>
+
+<!-- VIDEO BREAK -->
+<div class="vid-s">
+  <div class="vid-bg"><img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=80" alt="Farm"></div>
+  <div class="vid-ov"></div>
+  <div class="vid-c reveal">
+    <div class="play-btn">▶</div>
+    <h2 class="stitle" style="color:#fff;text-align:center">See KrishiMind Pro in Action</h2>
+    <p style="color:var(--muted);font-size:16px;text-align:center;margin-top:12px">Watch how a rural UP farmer monitors crops using AI on their smartphone</p>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="howitworks" class="hiw-s">
+  <div class="eyebrow">System Flow</div>
+  <h2 class="stitle">4 Steps to Smarter Farming</h2>
+  <div class="hiw-g">
+    <div class="hstep reveal">
+      <div class="snum2">1</div>
+      <h3>Arduino Senses</h3>
+      <p>IoT sensors collect soil moisture, temperature, pH &amp; NPK values from the field every 30 seconds</p>
+    </div>
+    <div class="hstep reveal d1">
+      <div class="snum2">2</div>
+      <h3>Spring Boot Processes</h3>
+      <p>Java backend receives, validates, stores sensor data via JPA and triggers ML analysis via Flask</p>
+    </div>
+    <div class="hstep reveal d2">
+      <div class="snum2">3</div>
+      <h3>AI Analyzes</h3>
+      <p>CNN detects crop disease, LSTM forecasts soil trends, RAG pipeline generates Hindi advisory</p>
+    </div>
+    <div class="hstep reveal d3">
+      <div class="snum2">4</div>
+      <h3>Farmer Gets Alert</h3>
+      <p>Mobile dashboard shows diagnosis, treatment plan and voice advisory in Hindi in real-time</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-s">
+  <div class="eyebrow">Open Source</div>
+  <h2 class="stitle">Ready to Build <span style="color:var(--primary)">Smarter?</span></h2>
+  <p>KrishiMind Pro is open-source and hackathon-ready. Create a free account and scan your first crop in under a minute.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <a href="register.html" class="btn-p">🚜 Get Started Free</a>
+    <a href="scan.html" class="btn-o">🌿 Try Scanner</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fg">
+    <div class="fbrand">
+      <a href="index.html" class="logo"><div class="logo-mark">🌱</div><span class="logo-text">Krishi<em>Mind</em> Pro</span></a>
+      <p>AI-powered crop monitoring & farmer advisory system on Qualcomm Snapdragon multi-device architecture.</p>
+    </div>
+    <div class="fcol"><h4>Product</h4><a href="features.html">Features</a><a href="features.html#architecture">Architecture</a><a href="scan.html">Scanner</a><a href="dashboard.html">Dashboard</a></div>
+    <div class="fcol"><h4>Account</h4><a href="register.html">Register</a><a href="login.html">Login</a><a href="about.html">Farmer Stories</a></div>
+    <div class="fcol"><h4>Team InnoForge</h4><a href="https://github.com">GitHub</a><a href="https://linkedin.com">LinkedIn</a><a href="about.html">NIET, Greater Noida</a></div>
+  </div>
+  <div class="fb">
+    <span>© 2025 KrishiMind Pro — Team InnoForge, NIET Greater Noida</span>
+    <span>Built for Snapdragon Multiverse Hackathon 🏆</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/advisory.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — KrishiMind Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1DB954">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body class="page-body">
+
+<nav id="nb">
+  <a href="index.html" class="logo">
+    <div class="logo-mark">🌱</div>
+    <span class="logo-text">Krishi<em>Mind</em> Pro</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="scan.html">Scan</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="about.html">Farmers &amp; Team</a></li>
+    <li id="authSlot" style="display:flex;gap:10px;align-items:center"></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="auth-wrap">
+  <div class="auth-side">
+    <div class="auth-side-content">
+      <div class="hero-badge">🛰 Join 120,000+ Farmers</div>
+      <h2>Your field, monitored around the clock.</h2>
+      <p>Register once to save every crop scan, track soil sensor trends, and get Hindi advisory alerts the moment something needs attention.</p>
+    </div>
+    <div class="auth-side-stats">
+      <div class="hs"><div class="hs-val">94<em>%</em></div><div class="hs-lbl">Detection Accuracy</div></div>
+      <div class="hs"><div class="hs-val">28<em>+</em></div><div class="hs-lbl">Crops Supported</div></div>
+      <div class="hs"><div class="hs-val">6</div><div class="hs-lbl">States Live</div></div>
+    </div>
+  </div>
+
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <div class="mode-pill">
+        <a href="login.html">Login</a>
+        <a href="register.html" class="sel">Register</a>
+      </div>
+      <h1>Create your account</h1>
+      <p>Free for farmers and agronomists — takes under a minute.</p>
+
+      <div class="auth-msg" id="authMsg"></div>
+
+      <form id="registerForm" novalidate>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName" placeholder="Ram Singh Yadav" autocomplete="name">
+          <div class="field-error">Please enter your full name (min 2 characters).</div>
+        </div>
+
+        <div class="field">
+          <label>I am a</label>
+          <input type="hidden" id="role" value="FARMER">
+          <div class="role-select">
+            <div class="role-opt sel" data-role="FARMER">🚜 Farmer</div>
+            <div class="role-opt" data-role="AGRONOMIST">🌾 Agronomist</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+          <div class="field-error">Please enter a valid email address.</div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="password" placeholder="Min. 8 characters" autocomplete="new-password">
+              <button type="button" class="pw-toggle" data-target="password">Show</button>
+            </div>
+            <div class="strength"><div class="strength-fill" id="strengthFill"></div></div>
+            <div class="field-error">Password must be at least 8 characters.</div>
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <div class="pw-wrap">
+              <input type="password" id="confirmPassword" placeholder="Re-enter password" autocomplete="new-password">
+              <button type="button" class="pw-toggle" data-target="confirmPassword">Show</button>
+            </div>
+            <div class="field-error">Passwords do not match.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" placeholder="98765 43210" autocomplete="tel">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="state">State</label>
+            <select id="state">
+              <option value="">Select state</option>
+              <option>Uttar Pradesh</option>
+              <option>Punjab</option>
+              <option>Maharashtra</option>
+              <option>Haryana</option>
+              <option>Madhya Pradesh</option>
+              <option>Bihar</option>
+              <option>Rajasthan</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="district">District</label>
+            <input type="text" id="district" placeholder="e.g. Meerut">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="village">Village / Town</label>
+          <input type="text" id="village" placeholder="e.g. Kharkhoda">
+        </div>
+
+        <div class="chk-row">
+          <input type="checkbox" id="agreeTerms">
+          <label for="agreeTerms" style="margin:0;text-transform:none;font-weight:400;letter-spacing:0">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn-p btn-block" id="registerSubmit">Create Account</button>
+      </form>
+
+      <div class="auth-alt">Already have an account? <a href="login.html">Login instead</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/advisory.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
