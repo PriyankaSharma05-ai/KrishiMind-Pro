@@ -24,13 +24,13 @@ The system combines:
 
 ## 📸 Screenshots
 
-| Home | Dashboard |
-|:---:|:---:|
-| ![Home](screenshots/home.png) | ![Dashboard](screenshots/dashboard.png) |
+|                   Home                    | Dashboard |
+|:-----------------------------------------:|:---:|
+| ![Screenshots/Home](screenshots/home.png) | ![Screenshots/Dashboard](screenshots/dashboard.png) |
 
 | AI Advisory Chatbot | Crop Disease Prediction |
 |:---:|:---:|
-| ![Chatbot](screenshots/chatbot.png) | ![Prediction](screenshots/prediction.png) |
+| ![Screenshots/Chatbot](screenshots/chatbot.png) | ![Screenshots/Prediction](screenshots/prediction.png) |
 
 ---
 
