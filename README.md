@@ -22,6 +22,18 @@ The system combines:
 
 ---
 
+## 📸 Screenshots
+
+| Home | Dashboard |
+|:---:|:---:|
+| ![Home](screenshots/home.png) | ![Dashboard](screenshots/dashboard.png) |
+
+| AI Advisory Chatbot | Crop Disease Prediction |
+|:---:|:---:|
+| ![Chatbot](screenshots/chatbot.png) | ![Prediction](screenshots/prediction.png) |
+
+---
+
 ## 🏗️ Architecture
 
 ```
@@ -262,13 +274,13 @@ Beyond the current implementation, KrishiMind Pro is designed to scale into a **
 
 ## 👩‍💻 Team InnoForge
 
-| Name            | Role                              |
-|-----------------|-----------------------------------|
+| Name | Role |
+|------|------|
 | Priyanka Sharma | Backend Lead (Spring Boot + Java) |
-| Akash varshney  | ML / AI (TensorFlow + Flask)      |
-| Madhav Goel     | IoT (Arduino)                     |
-| Riya Soni       | Frontend                          |
-| Pakhi Garg      | Documentry                        |
+| Akash Varshney | ML / AI (TensorFlow + Flask) |
+| Madhav Goel | IoT (Arduino) |
+| Riya Soni | Frontend |
+| Pakhi Garg | Documentation |
 
 **College:** NIET, Greater Noida
 **Hackathon:** Snapdragon Multiverse Hackathon — Noida 2025
